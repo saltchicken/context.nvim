@@ -1,3 +1,4 @@
+-- lua/context/init.lua
 local M = {}
 local config = require("context.config")
 local cli = require("context.cli")
@@ -13,10 +14,11 @@ function M.setup(opts)
 		end
 
 		cli.run(args.fargs, function(output)
-			-- Copy to system clipboard ('+' register)
-			vim.fn.setreg("+", output)
-
+			-- SCHEDULE everything that touches Neovim state back to the main thread
 			vim.schedule(function()
+				-- Copy to system clipboard ('+' register)
+				vim.fn.setreg("+", output)
+
 				if config.options.notify then
 					vim.notify(
 						"Context successfully copied to clipboard!",
